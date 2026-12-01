@@ -1,0 +1,58 @@
+{
+  "name": "electron-data-vault",
+  "version": "1.0.0",
+  "description": "A simple local key/value vault with profiles.",
+  "productName": "Data Vault",
+  "main": "dist/electron/main.cjs",
+  "scripts": {
+    "start": "npm run compile && electron .",
+    "typecheck": "tsc --noEmit",
+    "compile": "npm run typecheck && tsx scripts/build.ts",
+    "test": "node --import tsx --test tests/store.test.ts",
+    "test:e2e": "npm run compile && playwright test",
+    "build": "npm run compile && electron-builder --win --dir",
+    "dist": "npm run compile && electron-builder --win nsis portable"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayankasymov/electron-data-vault.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ayankasymov/electron-data-vault/issues"
+  },
+  "homepage": "https://github.com/ayankasymov/electron-data-vault#readme",
+  "build": {
+    "appId": "com.ayankasymov.datavault",
+    "productName": "Data Vault",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

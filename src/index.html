@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Data Vault</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <div class="titlebar">
+    <span class="app-title">Data Vault</span>
+    <div class="window-controls">
+      <button id="minimize-window" aria-label="Minimize window" title="Minimize" data-icon="minus"></button>
+      <button id="maximize-window" aria-label="Maximize window" title="Maximize or restore" data-icon="square"></button>
+      <button id="close-window" aria-label="Close window" title="Close" data-icon="close"></button>
+    </div>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-heading"><span data-icon="vault"></span><strong>Data Vault</strong><span class="local-label">LOCAL</span></div>
+      <div class="sidebar-label">PROFILES</div>
+      <nav id="profiles" aria-label="Profiles"></nav>
+      <div class="sidebar-bottom">
+        <button id="new-profile" class="sidebar-button"><span data-icon="plus"></span>New profile</button>
+        <button id="show-file" class="icon-button" aria-label="Show data file" title="Show data file" data-icon="folder"></button>
+      </div>
+    </aside>
+    <main class="list-panel">
+      <header class="list-header">
+        <div class="heading-row">
+          <h1 id="profile-name">Personal</h1>
+          <div class="profile-actions">
+            <button id="toggle-search" class="panel-button" aria-label="Search entries" title="Search entries (Ctrl+K)" aria-expanded="false" data-icon="search"></button>
+            <button id="keep-on-top" class="panel-button" aria-label="Keep on top" title="Keep on top" aria-pressed="false" data-icon="compact"></button>
+            <div class="menu-anchor">
+              <button id="profile-menu-button" class="panel-button" aria-label="Profile options" title="Profile options" aria-expanded="false" aria-controls="profile-menu" data-icon="more"></button>
+              <div id="profile-menu" class="popup-menu" hidden>
+                <button id="rename-profile"><span data-icon="edit"></span>Rename profile</button>
+                <button id="delete-profile" class="danger-text"><span data-icon="trash"></span>Delete profile</button>
+              </div>
+            </div>
+            <button id="restore-window" class="panel-button" aria-label="Restore full window" title="Restore full window" data-icon="expand"></button>
+          </div>
+        </div>
+        <p id="profile-description">Your essentials, a click away.</p>
+        <div id="search-bar" class="search-bar" hidden>
+          <span data-icon="search"></span><input id="search" type="search" placeholder="Search keys or values" aria-label="Search keys or values"><button id="close-search" class="icon-button" aria-label="Close search" data-icon="close"></button>
+        </div>
+      </header>
+      <section class="entries-section" aria-label="Profile entries">
+        <ul id="entries" class="entry-list" aria-label="Key-value entries"></ul>
+        <div id="empty-state" class="empty-state" hidden>
+          <span data-icon="layers"></span><h2 id="empty-title">Start with something useful</h2><p id="empty-description">Add a key and value to keep it close at hand.</p>
+        </div>
+      </section>
+      <div class="list-bottom">
+        <button id="add-entry" class="add-entry"><span data-icon="plus"></span><span>Add entry</span></button>
+        <div class="list-status"><span id="entry-summary">0 entries</span><span id="save-status">All changes saved locally</span></div>
+      </div>
+    </main>
+  </div>
+  <dialog id="editor-dialog" aria-labelledby="dialog-title">
+    <form id="editor-form">
+      <div class="dialog-heading"><h2 id="dialog-title">New profile</h2><button type="button" id="close-dialog" class="icon-button" aria-label="Close dialog" data-icon="close"></button></div>
+      <p id="dialog-description" class="dialog-description"></p>
+      <div id="dialog-fields"></div>
+      <p id="dialog-error" role="alert" class="form-error" hidden></p>
+      <div class="dialog-footer"><button type="button" id="cancel-dialog" class="secondary-button">Cancel</button><button type="submit" id="submit-dialog" class="primary-button">Create profile</button></div>
+    </form>
+  </dialog>
+  <div id="entry-menu" class="popup-menu entry-menu" hidden></div>
+  <div id="toast" role="status" aria-live="polite" hidden><span id="toast-icon" data-icon="check"></span><span id="toast-message"></span></div>
+</body>
+</html>
